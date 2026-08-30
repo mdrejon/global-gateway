@@ -3576,11 +3576,12 @@
 
                   <!-- Contact Form -->
                   <div class="col-lg-7 wow fadeInRight" data-wow-delay=".3s">
+                    <div id="form-messages" style="display: none; padding: 15px; margin-bottom: 20px; border-radius: 5px; font-weight: 500;"></div>
                     <div class="contact-form">
                       <form
                         class="form"
                         id="contact-form"
-                        action="#"
+                        action="contact.php"
                         method="POST"
                       >
                         <div class="part">
@@ -3592,6 +3593,7 @@
                                 <input
                                   type="text"
                                   id="cf-name"
+                                  name="name"
                                   placeholder="Full name"
                                   required
                                 />
@@ -3601,6 +3603,7 @@
                                 <input
                                   type="email"
                                   id="cf-email"
+                                  name="email"
                                   placeholder="Email address"
                                   required
                                 />
@@ -3614,6 +3617,7 @@
                                 <input
                                   type="tel"
                                   id="cf-phone"
+                                  name="phone"
                                   placeholder="Phone number"
                                   required
                                 />
@@ -3623,6 +3627,7 @@
                                 <input
                                   type="text"
                                   id="cf-country"
+                                  name="country"
                                   placeholder="Desired country"
                                 />
                               </div>
@@ -3634,6 +3639,7 @@
                                 <textarea
                                   class="textarea"
                                   id="cf-message"
+                                  name="message"
                                   placeholder="Write your message or query..."
                                   rows="6"
                                 ></textarea>

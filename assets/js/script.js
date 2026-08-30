@@ -1098,3 +1098,34 @@ document.addEventListener('DOMContentLoaded', function() {
                         });
                       });
                   });
+
+// Contact Form Submission Alert
+const urlParams = new URLSearchParams(window.location.search);
+const formMessages = document.getElementById('form-messages');
+
+if (formMessages) {
+    if (urlParams.get('status') === 'success') {
+        formMessages.style.display = 'block';
+        formMessages.style.backgroundColor = '#d4edda';
+        formMessages.style.color = '#155724';
+        formMessages.style.border = '1px solid #c3e6cb';
+        formMessages.innerText = 'Thank you! Your inquiry has been sent successfully.';
+        
+        // Optionally, remove the status from the URL without refreshing
+        window.history.replaceState(null, null, window.location.pathname + '#contact');
+        
+    } else if (urlParams.get('status') === 'failed') {
+        formMessages.style.display = 'block';
+        formMessages.style.backgroundColor = '#f8d7da';
+        formMessages.style.color = '#721c24';
+        formMessages.style.border = '1px solid #f5c6cb';
+        formMessages.innerText = 'Sorry, there was a problem sending your inquiry. Please try again later.';
+        
+    } else if (urlParams.get('status') === 'error') {
+        formMessages.style.display = 'block';
+        formMessages.style.backgroundColor = '#fff3cd';
+        formMessages.style.color = '#856404';
+        formMessages.style.border = '1px solid #ffeeba';
+        formMessages.innerText = 'Please fill out all required fields properly.';
+    }
+}
