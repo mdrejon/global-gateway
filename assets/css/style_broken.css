@@ -71,7 +71,7 @@
   --visanet-text-rgb: 99, 99, 99;
   --visanet-text-gray: #444444;
   --visanet-text-gray-rgb: 68, 68, 68;
-  --visanet-base: #e50c37;
+  --visanet-base: #007BA7;
   --visanet-base-rgb: 229, 12, 55;
   --visanet-gray: #92918F;
   --visanet-gray-rgb: 146, 145, 143;
@@ -315,7 +315,7 @@ body.locked {
 }
 
 a {
-  color: var(--visanet-base, #e50c37);
+  color: var(--visanet-base, #007BA7);
   transition: all 400ms ease;
 }
 
@@ -362,7 +362,7 @@ h6 {
 }
 
 .background-base {
-  background-color: var(--visanet-base, #e50c37);
+  background-color: var(--visanet-base, #007BA7);
 }
 
 .background-white {
@@ -548,7 +548,7 @@ label.error {
   position: relative;
   top: 4px;
   font-size: 19px;
-  color: var(--visanet-base, #e50c37);
+  color: var(--visanet-base, #007BA7);
 }
 @media (max-width: 575px) {
   .sec-title__icon {
@@ -585,7 +585,7 @@ label.error {
   margin: 0px;
   font-family: var(--visanet-font, "Red Hat Text", sans-serif);
   font-size: 22px;
-  color: var(--visanet-base, #e50c37);
+  color: var(--visanet-base, #007BA7);
   font-weight: 500;
   line-height: 1.318;
   letter-spacing: 0.15em;
@@ -620,7 +620,7 @@ label.error {
   border: none;
   outline: none;
   cursor: pointer;
-  background-color: var(--visanet-base, #e50c37);
+  background-color: var(--visanet-base, #007BA7);
   padding: 14px 67px 14px 30px;
   transition: 500ms;
   border-radius: 100px;
@@ -656,7 +656,7 @@ label.error {
 .visanet-btn__icon span {
   display: inline-flex;
   font-size: 14px;
-  color: var(--visanet-base, #e50c37);
+  color: var(--visanet-base, #007BA7);
   transition: all 500ms ease;
 }
 .visanet-btn__icon span svg {
@@ -681,13 +681,13 @@ label.error {
   }
 }
 .visanet-btn:hover .visanet-btn__text {
-  color: var(--visanet-base, #e50c37);
+  color: var(--visanet-base, #007BA7);
 }
 .visanet-btn:hover .visanet-btn__icon-box {
   width: calc(100% - 12px);
 }
 .visanet-btn:hover .visanet-btn__icon span {
-  color: var(--visanet-base, #e50c37);
+  color: var(--visanet-base, #007BA7);
 }
 .visanet-btn--black {
   background-color: var(--visanet-black3, #1d253a);
@@ -696,7 +696,7 @@ label.error {
   background-color: var(--visanet-white, #ffffff);
 }
 .visanet-btn--black .visanet-btn__icon span {
-  color: var(--visanet-base, #e50c37);
+  color: var(--visanet-base, #007BA7);
 }
 .visanet-btn--white {
   background-color: var(--visanet-white, #ffffff);
@@ -708,7 +708,7 @@ label.error {
   color: var(--visanet-white, #ffffff);
 }
 .visanet-btn--white .visanet-btn__icon-box {
-  background-color: var(--visanet-base, #e50c37);
+  background-color: var(--visanet-base, #007BA7);
 }
 .visanet-btn--white .visanet-btn__icon span {
   color: var(--visanet-white, #ffffff);
@@ -738,7 +738,7 @@ label.error {
   position: relative;
   z-index: 1;
   overflow: hidden;
-  background-color: var(--visanet-base, #e50c37);
+  background-color: var(--visanet-base, #007BA7);
   transition: all 0.4s ease-in-out;
 }
 .visanet-btn-two::before, .visanet-btn-two::after {
@@ -790,7 +790,7 @@ label.error {
   justify-content: center;
   position: relative;
   font-size: 25px;
-  color: var(--visanet-base, #e50c37);
+  color: var(--visanet-base, #007BA7);
   border-radius: 50%;
   z-index: 1;
   background-color: var(--visanet-white, #ffffff);
@@ -811,10 +811,10 @@ label.error {
 }
 .video-btn:hover {
   color: var(--visanet-white, #ffffff);
-  background-color: var(--visanet-base, #e50c37);
+  background-color: var(--visanet-base, #007BA7);
 }
 .video-btn:hover::after {
-  border-color: var(--visanet-base, #e50c37);
+  border-color: var(--visanet-base, #007BA7);
 }
 .video-btn svg {
   width: 1em;
@@ -842,8 +842,8 @@ label.error {
   transition: all 500ms ease;
 }
 .social-links a:hover {
-  border-color: var(--visanet-base, #e50c37);
-  background-color: var(--visanet-base, #e50c37);
+  border-color: var(--visanet-base, #007BA7);
+  background-color: var(--visanet-base, #007BA7);
 }
 .social-links__icon {
   display: inline-flex;
@@ -870,7 +870,7 @@ label.error {
 .visanet-ratings__icon {
   display: inline-flex;
   font-size: 14px;
-  color: var(--visanet-base, #e50c37);
+  color: var(--visanet-base, #007BA7);
   transition: all 500ms ease;
 }
 .visanet-ratings__icon svg {

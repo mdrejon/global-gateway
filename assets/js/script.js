@@ -990,3 +990,111 @@
     visanet_stretch();
   });
 })(jQuery);
+
+/* Extracted Inline Scripts */
+function openVMG(tabId) {
+                    document
+                      .querySelectorAll(".vmg-content")
+                      .forEach(function (el) {
+                        el.style.display = "none";
+                      });
+                    document
+                      .querySelectorAll(".vmg-tab")
+                      .forEach(function (el) {
+                        el.classList.remove("active");
+                      });
+                    document.getElementById("content-" + tabId).style.display =
+                      "block";
+                    document
+                      .getElementById("tab-" + tabId)
+                      .classList.add("active");
+                  }
+document.addEventListener('DOMContentLoaded', function() {
+                      var items = document.querySelectorAll('#destination-grid .filter-item');
+                      var loadMoreBtn = document.getElementById('load-more-btn');
+                      var loadMoreRow = document.getElementById('load-more-row');
+                      var tabs = document.querySelectorAll('#country-tabs .tab');
+                      var maxInitial = 12; // Number of items to show initially
+                      var currentFilter = '.filter-item';
+
+                      function updateVisibility() {
+                        var visibleCount = 0;
+                        var totalMatching = 0;
+                        
+                        items.forEach(function(item) {
+                          var match = false;
+                          if (currentFilter === '.filter-item') {
+                            match = true;
+                          } else {
+                            // currentFilter is like '.australia'
+                            var cls = currentFilter.substring(1);
+                            if (item.classList.contains(cls)) {
+                              match = true;
+                            }
+                          }
+                          
+                          if (match) {
+                            totalMatching++;
+                            // In 'All' tab, we limit to maxInitial. In country tabs, we show all matching.
+                            if (currentFilter === '.filter-item') {
+                                if (visibleCount < maxInitial) {
+                                  if (item.style.display !== 'block') {
+                                    item.style.display = 'block';
+                                    item.classList.remove('anim-fade-in-up');
+                                    void item.offsetWidth; // trigger reflow
+                                    item.classList.add('anim-fade-in-up');
+                                  }
+                                } else {
+                                  item.style.display = 'none';
+                                }
+                                visibleCount++;
+                            } else {
+                                if (item.style.display !== 'block') {
+                                  item.style.display = 'block';
+                                  item.classList.remove('anim-fade-in-up');
+                                  void item.offsetWidth;
+                                  item.classList.add('anim-fade-in-up');
+                                }
+                            }
+                          } else {
+                            item.style.display = 'none';
+                          }
+                        });
+                        
+                        // Show load more only in 'All' tab if there are more items
+                        if (currentFilter === '.filter-item' && totalMatching > maxInitial) {
+                          loadMoreRow.style.display = 'block';
+                        } else {
+                          loadMoreRow.style.display = 'none';
+                        }
+                      }
+
+                      updateVisibility();
+
+                      loadMoreBtn.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        maxInitial += 12;
+                        updateVisibility();
+                      });
+
+                      tabs.forEach(function(tab) {
+                        tab.addEventListener('click', function(e) {
+                          e.preventDefault();
+                          // Remove active class from all
+                          tabs.forEach(function(t) { t.classList.remove('active'); });
+                          // Add active to current
+                          this.classList.add('active');
+                          
+                          var filter = this.querySelector('a').getAttribute('data-filter');
+                          currentFilter = filter;
+                          maxInitial = 12; // Reset
+                          
+                          // Force animation on tab change for all matching items
+                          items.forEach(function(item) {
+                            item.style.display = 'none'; // reset to none so it forces animation when shown again
+                          });
+                          
+                          updateVisibility();
+                        });
+                      });
+                  });
